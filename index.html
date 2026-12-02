@@ -1,28 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exam Is Over 😭</title>
+<meta name="theme-color" content="#f8fafc">
+
+<title>Download Center</title>
 
 <style>
 :root {
-    --bg: #f5f3ff;
+    color-scheme: light;
+    --bg: #f4f7fb;
     --card: #ffffff;
-    --text: #17152e;
-    --muted: #77738f;
-    --primary: #7558ed;
-    --soft: #eeeaff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --soft: #eef2ff;
+    --shadow: 0 20px 60px rgba(15, 23, 42, .08);
 }
 
 body.dark {
-    --bg: #100e20;
-    --card: #1c1932;
-    --text: #ffffff;
-    --muted: #aaa4c4;
-    --primary: #a18aff;
-    --soft: #30284c;
+    color-scheme: dark;
+    --bg: #0b1120;
+    --card: #151e30;
+    --text: #f1f5f9;
+    --muted: #9aa9bf;
+    --border: #29364b;
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --soft: #242d4b;
+    --shadow: 0 20px 60px rgba(0, 0, 0, .25);
 }
 
 * {
@@ -32,279 +41,359 @@ body.dark {
 }
 
 body {
-    min-height: 100vh;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    transition: background .3s, color .3s;
+}
+
+.wrapper {
+    min-height: 100vh;
+    padding: 25px 20px;
     display: flex;
     flex-direction: column;
-    transition: .3s;
-    overflow-x: hidden;
 }
 
 nav {
-    max-width: 1100px;
     width: 100%;
-    padding: 25px 22px;
-    margin: auto;
+    max-width: 1050px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .logo {
-    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.5px;
 }
 
-.theme {
-    padding: 10px 15px;
-    border: 1px solid #8883;
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    background: var(--soft);
+    color: var(--primary);
     border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.theme-btn {
+    border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
+    padding: 10px 15px;
+    border-radius: 12px;
     cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.theme-btn:hover {
+    border-color: var(--primary);
 }
 
 main {
     width: 100%;
-    max-width: 800px;
+    max-width: 760px;
     margin: auto;
-    padding: 55px 20px 90px;
+    padding: 65px 0;
+}
+
+.hero {
     text-align: center;
+    margin-bottom: 42px;
 }
 
-.emoji {
-    font-size: 85px;
-    animation: bounce 2s infinite;
-    margin-bottom: 20px;
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-15px) rotate(5deg); }
+.hero-icon {
+    width: 76px;
+    height: 76px;
+    background: var(--soft);
+    color: var(--primary);
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    margin: 0 auto 25px;
 }
 
 .tag {
     display: inline-block;
-    padding: 9px 17px;
-    background: var(--soft);
     color: var(--primary);
+    background: var(--soft);
+    padding: 7px 13px;
     border-radius: 30px;
     font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 25px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: .5px;
 }
 
 h1 {
-    font-size: clamp(42px, 9vw, 76px);
-    font-weight: 900;
-    line-height: 1.08;
-    letter-spacing: -3px;
-    margin-bottom: 20px;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    margin-bottom: 16px;
 }
 
-h1 span {
-    color: var(--primary);
-}
-
-.subtitle {
+.hero p {
     color: var(--muted);
-    font-size: 18px;
-    line-height: 1.8;
-    max-width: 530px;
-    margin: 0 auto 32px;
-}
-
-.card {
-    max-width: 550px;
-    margin: 0 auto;
-    padding: 30px 25px;
-    border: 1px solid #8883;
-    background: var(--card);
-    border-radius: 24px;
-    box-shadow: 0 20px 60px #0000000c;
-}
-
-.card h2 {
-    font-size: 26px;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-.goodluck {
-    margin-top: 25px;
-    font-size: 24px;
-    font-weight: 850;
-    color: var(--primary);
-}
-
-button.celebrate {
-    margin-top: 28px;
-    border: none;
-    background: var(--primary);
-    color: white;
-    border-radius: 13px;
-    padding: 16px 30px;
     font-size: 16px;
-    font-weight: 750;
-    cursor: pointer;
-    transition: .2s;
+    line-height: 1.7;
+    max-width: 490px;
+    margin: auto;
 }
 
-button.celebrate:hover {
-    transform: translateY(-4px);
-    filter: brightness(1.1);
+.section-heading {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 650;
+    margin-bottom: 16px;
 }
 
-footer {
-    padding: 25px;
-    text-align: center;
+.files {
+    display: grid;
+    gap: 16px;
+}
+
+.file-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+    transition: transform .25s, border-color .25s;
+}
+
+.file-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.file-icon {
+    min-width: 49px;
+    height: 49px;
+    border-radius: 14px;
+    background: var(--soft);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.file-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.file-info p {
     color: var(--muted);
     font-size: 13px;
 }
 
-.confetti {
-    position: fixed;
-    top: -20px;
-    width: 9px;
-    height: 13px;
-    pointer-events: none;
-    z-index: 10;
-    animation: fall linear forwards;
+.download-btn {
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 12px 17px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s, transform .2s;
 }
 
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
+.download-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.03);
+}
+
+.note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 27px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px 0 5px;
+}
+
+@media (max-width: 520px) {
+    .wrapper {
+        padding: 18px 15px;
     }
-}
 
-@media(max-width: 500px) {
-    h1 { letter-spacing: -2px; }
-    .emoji { font-size: 70px; }
-    .subtitle { font-size: 16px; }
+    main {
+        padding: 55px 0;
+    }
+
+    .file-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .download-btn {
+        text-align: center;
+        padding: 14px;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">🎓 After Exams</div>
-    <button class="theme" id="themeBtn">🌙 Dark Mode</button>
-</nav>
+<div class="wrapper">
 
-<main>
-
-    <div class="emoji">😭🎉</div>
-
-    <div class="tag">MISSION ACCOMPLISHED</div>
-
-    <h1>
-        EXAM IS<br>
-        <span>OVER!</span>
-    </h1>
-
-    <p class="subtitle">
-        No more books. No more notes.
-        No more "one last chapter". 😭
-        <br>
-        You made it through!
-    </p>
-
-    <div class="card">
-        <h2>Now take a deep breath! 🥹</h2>
-
-        <p>
-            Whatever the result may be, be proud of yourself
-            for showing up and giving it your best.
-            You deserve a little break!
-        </p>
-
-        <div class="goodluck">
-            GOOD LUCK 🤞✨
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">▣</div>
+            <span>Download Center</span>
         </div>
 
-        <button class="celebrate" onclick="celebrate()">
-            🎊 Celebrate Again
+        <button class="theme-btn" id="themeToggle">
+            🌙 Dark Mode
         </button>
-    </div>
+    </nav>
 
-</main>
+    <main>
 
-<footer>
-    Made with ❤️ for everyone who survived exams.
-    <br><br>
-    © 2026 · Finally FREE!
-</footer>
+        <section class="hero">
+            <div class="hero-icon">📂</div>
+
+            <div class="tag">YOUR FILES ARE READY</div>
+
+            <h1>Everything you need,<br>in one place.</h1>
+
+            <p>
+                Your requested files are ready.
+                Choose a file below to access it securely
+                through Google Drive.
+            </p>
+        </section>
+
+        <div class="section-heading">
+            AVAILABLE DOWNLOADS (02)
+        </div>
+
+        <section class="files">
+
+            <!-- FILE 1 -->
+            <div class="file-card">
+                <div class="file-info">
+                    <div class="file-icon">📄</div>
+                    <div>
+                        <h3>Download File 01</h3>
+                        <p>Google Drive · File 1</p>
+                    </div>
+                </div>
+
+                <a
+                    class="download-btn"
+                    href="https://drive.google.com/file/d/12ZUNntOAQ3NxH2pj8iaAKycOyxcf5PyY/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ↓ Download
+                </a>
+            </div>
+
+            <!-- FILE 2 -->
+            <div class="file-card">
+                <div class="file-info">
+                    <div class="file-icon">📁</div>
+                    <div>
+                        <h3>Download File 02</h3>
+                        <p>Google Drive · File 2</p>
+                    </div>
+                </div>
+
+                <a
+                    class="download-btn"
+                    href="https://drive.google.com/file/d/1_bNdC5Ni1l_mHBkiOyaTBG10aa_E5Pm4/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ↓ Download
+                </a>
+            </div>
+
+        </section>
+
+        <div class="note">
+            🔒 Files are hosted securely on Google Drive.
+            <br>
+            Access may depend on the file's sharing permissions.
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Download Center. All rights reserved.
+    </footer>
+
+</div>
 
 <script>
-const themeBtn = document.getElementById("themeBtn");
+const toggle = document.getElementById("themeToggle");
+const body = document.body;
 
-const saved = localStorage.getItem("exam-theme");
+// Load saved theme or detect system preference
+const savedTheme = localStorage.getItem("theme");
 
-if (saved) {
-    document.body.classList.toggle("dark", saved === "dark");
+if (savedTheme) {
+    body.classList.toggle("dark", savedTheme === "dark");
 } else {
-    document.body.classList.toggle(
+    body.classList.toggle(
         "dark",
         window.matchMedia("(prefers-color-scheme: dark)").matches
     );
 }
 
-function updateThemeButton() {
-    themeBtn.textContent =
-        document.body.classList.contains("dark")
+function updateButton() {
+    const isDark = body.classList.contains("dark");
+
+    toggle.textContent = isDark
         ? "☀️ Light Mode"
         : "🌙 Dark Mode";
 }
 
-updateThemeButton();
+updateButton();
 
-themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
+// Switch themes
+toggle.addEventListener("click", () => {
+    body.classList.toggle("dark");
 
-    localStorage.setItem(
-        "exam-theme",
-        document.body.classList.contains("dark") ? "dark" : "light"
-    );
+    const theme = body.classList.contains("dark")
+        ? "dark"
+        : "light";
 
-    updateThemeButton();
+    localStorage.setItem("theme", theme);
+    updateButton();
 });
-
-function celebrate() {
-    const emojis = ["🎉", "✨", "🎊", "💜", "🥳", "⭐"];
-
-    for (let i = 0; i < 90; i++) {
-        const confetti = document.createElement("div");
-
-        confetti.className = "confetti";
-        confetti.textContent = emojis[
-            Math.floor(Math.random() * emojis.length)
-        ];
-
-        confetti.style.left = Math.random() * 100 + "vw";
-        confetti.style.animationDuration =
-            (2 + Math.random() * 3) + "s";
-
-        confetti.style.fontSize =
-            (12 + Math.random() * 15) + "px";
-
-        document.body.appendChild(confetti);
-
-        setTimeout(() => confetti.remove(), 5500);
-    }
-}
-
-// Initial celebration
-setTimeout(celebrate, 500);
 </script>
 
 </body>
