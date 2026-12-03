@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f3ff">
-
-<title>Exam Is Over 😭 | After Exams</title>
+<title>Exam Is Over 😭</title>
 
 <style>
 :root {
@@ -16,9 +14,6 @@
     --muted: #77738f;
     --primary: #7558ed;
     --soft: #eeeaff;
-    --border: #e4e0f3;
-    --warning: #fff7ed;
-    --warning-text: #9a3412;
 }
 
 body.dark {
@@ -28,9 +23,6 @@ body.dark {
     --muted: #aaa4c4;
     --primary: #a18aff;
     --soft: #30284c;
-    --border: #39334f;
-    --warning: #38291e;
-    --warning-text: #fdba74;
 }
 
 * {
@@ -47,10 +39,7 @@ body {
     display: flex;
     flex-direction: column;
     transition: .3s;
-}
-
-body.modal-open {
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
 nav {
@@ -70,7 +59,7 @@ nav {
 
 .theme {
     padding: 10px 15px;
-    border: 1px solid var(--border);
+    border: 1px solid #8883;
     border-radius: 12px;
     background: var(--card);
     color: var(--text);
@@ -81,14 +70,14 @@ main {
     width: 100%;
     max-width: 800px;
     margin: auto;
-    padding: 45px 20px 80px;
+    padding: 55px 20px 90px;
     text-align: center;
 }
 
 .emoji {
     font-size: 85px;
-    margin-bottom: 20px;
     animation: bounce 2s infinite;
+    margin-bottom: 20px;
 }
 
 @keyframes bounce {
@@ -132,7 +121,7 @@ h1 span {
     max-width: 550px;
     margin: 0 auto;
     padding: 30px 25px;
-    border: 1px solid var(--border);
+    border: 1px solid #8883;
     background: var(--card);
     border-radius: 24px;
     box-shadow: 0 20px 60px #0000000c;
@@ -155,7 +144,7 @@ h1 span {
     color: var(--primary);
 }
 
-.celebrate {
+button.celebrate {
     margin-top: 28px;
     border: none;
     background: var(--primary);
@@ -165,151 +154,12 @@ h1 span {
     font-size: 16px;
     font-weight: 750;
     cursor: pointer;
-}
-
-.celebrate:hover {
-    transform: translateY(-3px);
-}
-
-/* DISCLAIMER BOARD */
-
-.disclaimer {
-    max-width: 650px;
-    margin: 35px auto 0;
-    padding: 22px;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    background: var(--warning);
-    color: var(--warning-text);
-    text-align: left;
-}
-
-.disclaimer h3 {
-    margin-bottom: 12px;
-    font-size: 16px;
-}
-
-.disclaimer p {
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* POPUP OVERLAY */
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 8, 20, .78);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 18px;
-}
-
-.modal {
-    background: var(--card);
-    color: var(--text);
-    width: 100%;
-    max-width: 470px;
-    padding: 30px;
-    border-radius: 23px;
-    box-shadow: 0 25px 100px #0005;
-    animation: appear .3s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.modal-icon {
-    font-size: 38px;
-    margin-bottom: 15px;
-}
-
-.modal h2 {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.modal-intro {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.rules {
-    background: var(--soft);
-    padding: 17px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-}
-
-.rules p {
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 9px;
-}
-
-.rules p:last-child {
-    margin-bottom: 0;
-}
-
-.agreement {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    font-size: 13px;
-    line-height: 1.6;
-    cursor: pointer;
-    margin-bottom: 20px;
-}
-
-.agreement input {
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
-    accent-color: var(--primary);
-    flex-shrink: 0;
-    cursor: pointer;
-}
-
-.accept-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 12px;
-    background: var(--primary);
-    color: white;
-    font-size: 15px;
-    font-weight: 750;
-    cursor: pointer;
     transition: .2s;
 }
 
-.accept-btn:disabled {
-    opacity: .35;
-    cursor: not-allowed;
-}
-
-.accept-btn:not(:disabled):hover {
+button.celebrate:hover {
+    transform: translateY(-4px);
     filter: brightness(1.1);
-}
-
-.prototype {
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 16px;
 }
 
 footer {
@@ -322,6 +172,8 @@ footer {
 .confetti {
     position: fixed;
     top: -20px;
+    width: 9px;
+    height: 13px;
     pointer-events: none;
     z-index: 10;
     animation: fall linear forwards;
@@ -338,76 +190,15 @@ footer {
     h1 { letter-spacing: -2px; }
     .emoji { font-size: 70px; }
     .subtitle { font-size: 16px; }
-    .modal { padding: 23px; }
 }
 </style>
 </head>
 
-<body class="modal-open">
-
-<!-- MANDATORY DISCLAIMER POPUP -->
-
-<div class="overlay" id="disclaimerModal">
-    <div class="modal">
-
-        <div class="modal-icon">⚠️</div>
-
-        <h2>Before You Continue</h2>
-
-        <p class="modal-intro">
-            Please read and agree to the following acceptable
-            use guidelines before accessing this prototype.
-        </p>
-
-        <div class="rules">
-
-            <p>🚫 <b>No Cheating:</b>
-            This website does not support or promote cheating
-            in examinations or academic activities.</p>
-
-            <p>🛡️ <b>No Malware:</b>
-            We do not create, distribute, promote or support
-            malware, viruses or malicious activities.</p>
-
-            <p>⚖️ <b>Responsible Use:</b>
-            Do not misuse this website or its features for
-            harmful, illegal or unauthorized purposes.</p>
-
-            <p>🧪 <b>Prototype Notice:</b>
-            This website is a demonstration project.
-            It is not an official educational or examination service.</p>
-
-        </div>
-
-        <label class="agreement">
-            <input type="checkbox" id="agreeCheckbox">
-            <span>
-                I have read and understood the disclaimer.
-                I agree to use this prototype responsibly
-                and will not misuse it.
-            </span>
-        </label>
-
-        <button class="accept-btn" id="acceptBtn" disabled>
-            Agree & Continue →
-        </button>
-
-        <div class="prototype">
-            Prototype Version · Responsible Use Only
-        </div>
-
-    </div>
-</div>
-
-
-<!-- MAIN WEBSITE -->
+<body>
 
 <nav>
     <div class="logo">🎓 After Exams</div>
-
-    <button class="theme" id="themeBtn">
-        🌙 Dark Mode
-    </button>
+    <button class="theme" id="themeBtn">🌙 Dark Mode</button>
 </nav>
 
 <main>
@@ -429,7 +220,6 @@ footer {
     </p>
 
     <div class="card">
-
         <h2>Now take a deep breath! 🥹</h2>
 
         <p>
@@ -445,30 +235,6 @@ footer {
         <button class="celebrate" onclick="celebrate()">
             🎊 Celebrate Again
         </button>
-
-    </div>
-
-
-    <!-- PERMANENT DISCLAIMER BOARD -->
-
-    <div class="disclaimer">
-
-        <h3>⚠️ Disclaimer & Responsible Use</h3>
-
-        <p>
-            This website is an independent prototype and
-            demonstration project. It is not designed to
-            facilitate examination cheating or academic
-            dishonesty.
-            <br><br>
-            We do not support malware, viruses, malicious
-            software, unauthorized access or harmful activities.
-            Any misuse of this website is against its intended
-            purpose.
-            <br><br>
-            Please use this prototype responsibly.
-        </p>
-
     </div>
 
 </main>
@@ -476,14 +242,10 @@ footer {
 <footer>
     Made with ❤️ for everyone who survived exams.
     <br><br>
-    © 2026 · Prototype · Finally FREE!
+    © 2026 · Finally FREE!
 </footer>
 
-
 <script>
-
-// THEME MANAGEMENT
-
 const themeBtn = document.getElementById("themeBtn");
 
 const saved = localStorage.getItem("exam-theme");
@@ -511,53 +273,24 @@ themeBtn.addEventListener("click", () => {
 
     localStorage.setItem(
         "exam-theme",
-        document.body.classList.contains("dark")
-        ? "dark"
-        : "light"
+        document.body.classList.contains("dark") ? "dark" : "light"
     );
 
     updateThemeButton();
 });
 
-
-// MANDATORY AGREEMENT
-
-const checkbox = document.getElementById("agreeCheckbox");
-const acceptBtn = document.getElementById("acceptBtn");
-const modal = document.getElementById("disclaimerModal");
-
-checkbox.addEventListener("change", () => {
-    acceptBtn.disabled = !checkbox.checked;
-});
-
-acceptBtn.addEventListener("click", () => {
-
-    if (!checkbox.checked) return;
-
-    modal.style.display = "none";
-    document.body.classList.remove("modal-open");
-
-    celebrate();
-});
-
-
-// CELEBRATION
-
 function celebrate() {
-
     const emojis = ["🎉", "✨", "🎊", "💜", "🥳", "⭐"];
 
     for (let i = 0; i < 90; i++) {
-
         const confetti = document.createElement("div");
 
         confetti.className = "confetti";
-
-        confetti.textContent =
-            emojis[Math.floor(Math.random() * emojis.length)];
+        confetti.textContent = emojis[
+            Math.floor(Math.random() * emojis.length)
+        ];
 
         confetti.style.left = Math.random() * 100 + "vw";
-
         confetti.style.animationDuration =
             (2 + Math.random() * 3) + "s";
 
@@ -570,6 +303,8 @@ function celebrate() {
     }
 }
 
+// Initial celebration
+setTimeout(celebrate, 500);
 </script>
 
 </body>
