@@ -4,25 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exam Is Over 😭</title>
+<meta name="theme-color" content="#0b1120">
+
+<title>Resource Center | Prototype</title>
 
 <style>
 :root {
-    --bg: #f5f3ff;
+    --bg: #f5f7fc;
     --card: #ffffff;
-    --text: #17152e;
-    --muted: #77738f;
-    --primary: #7558ed;
-    --soft: #eeeaff;
+    --text: #172033;
+    --muted: #718096;
+    --primary: #4f46e5;
+    --soft: #eef2ff;
+    --border: #e2e8f0;
+    --warning: #fff7ed;
+    --warning-text: #9a3412;
 }
 
 body.dark {
-    --bg: #100e20;
-    --card: #1c1932;
-    --text: #ffffff;
-    --muted: #aaa4c4;
-    --primary: #a18aff;
-    --soft: #30284c;
+    --bg: #0b1120;
+    --card: #151e30;
+    --text: #f1f5f9;
+    --muted: #9aa9bf;
+    --primary: #818cf8;
+    --soft: #242d4b;
+    --border: #29364b;
+    --warning: #38291e;
+    --warning-text: #fdba74;
 }
 
 * {
@@ -32,226 +40,561 @@ body.dark {
 }
 
 body {
-    min-height: 100vh;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    transition: .3s;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.wrapper {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    transition: .3s;
-    overflow-x: hidden;
+    padding: 22px;
 }
 
 nav {
-    max-width: 1100px;
+    max-width: 1050px;
     width: 100%;
-    padding: 25px 22px;
-    margin: auto;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 }
 
 .logo {
-    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 11px;
     font-size: 19px;
+    font-weight: 800;
 }
 
-.theme {
-    padding: 10px 15px;
-    border: 1px solid #8883;
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
     border-radius: 12px;
+    background: var(--soft);
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.theme-btn {
+    padding: 11px 15px;
+    border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
+    border-radius: 12px;
     cursor: pointer;
+    font-weight: 600;
 }
 
 main {
+    max-width: 760px;
     width: 100%;
-    max-width: 800px;
     margin: auto;
-    padding: 55px 20px 90px;
+    padding: 65px 0;
+}
+
+.hero {
     text-align: center;
+    margin-bottom: 40px;
 }
 
-.emoji {
-    font-size: 85px;
-    animation: bounce 2s infinite;
+.hero-icon {
+    font-size: 55px;
     margin-bottom: 20px;
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-15px) rotate(5deg); }
 }
 
 .tag {
     display: inline-block;
-    padding: 9px 17px;
+    padding: 8px 14px;
+    border-radius: 30px;
     background: var(--soft);
     color: var(--primary);
-    border-radius: 30px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
-    margin-bottom: 25px;
-}
-
-h1 {
-    font-size: clamp(42px, 9vw, 76px);
-    font-weight: 900;
-    line-height: 1.08;
-    letter-spacing: -3px;
     margin-bottom: 20px;
 }
 
-h1 span {
-    color: var(--primary);
+h1 {
+    font-size: clamp(34px, 7vw, 49px);
+    letter-spacing: -1.7px;
+    margin-bottom: 15px;
 }
 
-.subtitle {
+.hero p {
     color: var(--muted);
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.8;
-    max-width: 530px;
-    margin: 0 auto 32px;
+    max-width: 520px;
+    margin: auto;
 }
 
-.card {
-    max-width: 550px;
-    margin: 0 auto;
-    padding: 30px 25px;
-    border: 1px solid #8883;
+.section-title {
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--muted);
+    margin-bottom: 16px;
+    letter-spacing: .7px;
+}
+
+.files {
+    display: grid;
+    gap: 16px;
+}
+
+.file-card {
     background: var(--card);
-    border-radius: 24px;
-    box-shadow: 0 20px 60px #0000000c;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.035);
+    transition: .25s;
 }
 
-.card h2 {
-    font-size: 26px;
-    margin-bottom: 12px;
+.file-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
 }
 
-.card p {
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.file-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    font-size: 23px;
+}
+
+.file-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.file-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.download-btn {
+    text-decoration: none;
+    background: var(--primary);
+    color: white;
+    padding: 13px 19px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.download-btn:hover {
+    filter: brightness(1.12);
+    transform: scale(1.03);
+}
+
+.info-note {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
     color: var(--muted);
     line-height: 1.7;
 }
 
-.goodluck {
-    margin-top: 25px;
-    font-size: 24px;
-    font-weight: 850;
-    color: var(--primary);
+/* Disclaimer board */
+
+.disclaimer {
+    margin-top: 35px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    background: var(--warning);
+    border-radius: 17px;
+    color: var(--warning-text);
 }
 
-button.celebrate {
-    margin-top: 28px;
+.disclaimer h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.disclaimer p {
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Agreement modal */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(5,10,25,.78);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal {
+    background: var(--card);
+    color: var(--text);
+    width: 100%;
+    max-width: 470px;
+    padding: 30px;
+    border-radius: 23px;
+    box-shadow: 0 25px 100px #0005;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-icon {
+    font-size: 35px;
+    margin-bottom: 14px;
+}
+
+.modal h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.modal-intro {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.rules {
+    padding: 17px;
+    background: var(--soft);
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.rules p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.rules p:last-child {
+    margin-bottom: 0;
+}
+
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.agreement input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.accept-btn {
+    width: 100%;
+    padding: 15px;
     border: none;
+    border-radius: 12px;
     background: var(--primary);
     color: white;
-    border-radius: 13px;
-    padding: 16px 30px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 750;
     cursor: pointer;
-    transition: .2s;
 }
 
-button.celebrate:hover {
-    transform: translateY(-4px);
-    filter: brightness(1.1);
+.accept-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.prototype {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 15px;
 }
 
 footer {
-    padding: 25px;
+    max-width: 1050px;
+    width: 100%;
+    margin: 0 auto;
     text-align: center;
+    padding: 20px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
 
-.confetti {
-    position: fixed;
-    top: -20px;
-    width: 9px;
-    height: 13px;
-    pointer-events: none;
-    z-index: 10;
-    animation: fall linear forwards;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
+@media(max-width: 520px) {
+    .wrapper {
+        padding: 17px;
     }
-}
 
-@media(max-width: 500px) {
-    h1 { letter-spacing: -2px; }
-    .emoji { font-size: 70px; }
-    .subtitle { font-size: 16px; }
+    main {
+        padding: 50px 0;
+    }
+
+    .file-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .download-btn {
+        text-align: center;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+
+    .modal {
+        padding: 23px;
+    }
 }
 </style>
 </head>
 
-<body>
+<body class="modal-open">
 
-<nav>
-    <div class="logo">🎓 After Exams</div>
-    <button class="theme" id="themeBtn">🌙 Dark Mode</button>
-</nav>
+<!-- REQUIRED DISCLAIMER -->
 
-<main>
+<div class="overlay" id="disclaimerModal">
+    <div class="modal">
 
-    <div class="emoji">😭🎉</div>
+        <div class="modal-icon">🛡️</div>
 
-    <div class="tag">MISSION ACCOMPLISHED</div>
+        <h2>Responsible Use Agreement</h2>
 
-    <h1>
-        EXAM IS<br>
-        <span>OVER!</span>
-    </h1>
-
-    <p class="subtitle">
-        No more books. No more notes.
-        No more "one last chapter". 😭
-        <br>
-        You made it through!
-    </p>
-
-    <div class="card">
-        <h2>Now take a deep breath! 🥹</h2>
-
-        <p>
-            Whatever the result may be, be proud of yourself
-            for showing up and giving it your best.
-            You deserve a little break!
+        <p class="modal-intro">
+            Welcome to this independent resource-center
+            prototype. Please read the following before continuing.
         </p>
 
-        <div class="goodluck">
-            GOOD LUCK 🤞✨
+        <div class="rules">
+
+            <p>📚 <b>Educational Use:</b>
+            This website is intended for legitimate access
+            to shared educational resources.</p>
+
+            <p>🚫 <b>No Cheating:</b>
+            We do not encourage examination cheating,
+            academic dishonesty or unfair practices.</p>
+
+            <p>🛡️ <b>No Malware:</b>
+            We do not support viruses, malicious software,
+            unauthorized access or harmful activities.</p>
+
+            <p>⚖️ <b>Respect Rights:</b>
+            Only access and share files you are authorized
+            to use. Respect applicable copyright and privacy rights.</p>
+
+            <p>🧪 <b>Prototype:</b>
+            This is an independent demonstration website,
+            not an official school, college or examination service.</p>
+
         </div>
 
-        <button class="celebrate" onclick="celebrate()">
-            🎊 Celebrate Again
+        <label class="agreement">
+            <input type="checkbox" id="agreeCheckbox">
+            <span>
+                I have read and understood these guidelines.
+                I agree to use this website responsibly
+                and only access resources I am authorized to use.
+            </span>
+        </label>
+
+        <button class="accept-btn" id="acceptBtn" disabled>
+            Agree & Continue →
         </button>
+
+        <div class="prototype">
+            Independent Prototype · Responsible Use Only
+        </div>
+
     </div>
+</div>
 
-</main>
 
-<footer>
-    Made with ❤️ for everyone who survived exams.
-    <br><br>
-    © 2026 · Finally FREE!
-</footer>
+<div class="wrapper">
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">▣</div>
+            Resource Center
+        </div>
+
+        <button class="theme-btn" id="themeBtn">
+            🌙 Dark Mode
+        </button>
+    </nav>
+
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-icon">📂</div>
+
+            <div class="tag">RESOURCE ACCESS CENTER</div>
+
+            <h1>Your files are ready.</h1>
+
+            <p>
+                Access your shared resources using the
+                buttons below. All files are hosted on Google Drive.
+            </p>
+
+        </section>
+
+
+        <div class="section-title">
+            AVAILABLE RESOURCES (02)
+        </div>
+
+
+        <section class="files">
+
+            <!-- FIRST GOOGLE DRIVE FILE -->
+
+            <div class="file-card">
+
+                <div class="file-info">
+                    <div class="file-icon">📄</div>
+
+                    <div>
+                        <h3>Resource File 01</h3>
+                        <p>Google Drive · Shared resource</p>
+                    </div>
+                </div>
+
+                <a
+                    class="download-btn"
+                    href="https://drive.google.com/file/d/12ZUNntOAQ3NxH2pj8iaAKycOyxcf5PyY/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ↓ Access File
+                </a>
+
+            </div>
+
+
+            <!-- SECOND GOOGLE DRIVE FILE -->
+
+            <div class="file-card">
+
+                <div class="file-info">
+                    <div class="file-icon">📁</div>
+
+                    <div>
+                        <h3>Resource File 02</h3>
+                        <p>Google Drive · Shared resource</p>
+                    </div>
+                </div>
+
+                <a
+                    class="download-btn"
+                    href="https://drive.google.com/file/d/1_bNdC5Ni1l_mHBkiOyaTBG10aa_E5Pm4/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ↓ Access File
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <div class="info-note">
+            🔒 Files are hosted externally on Google Drive.
+            <br>
+            Access depends on the original owner's sharing permissions.
+        </div>
+
+
+        <!-- PERMANENT DISCLAIMER -->
+
+        <section class="disclaimer">
+
+            <h3>⚠️ Disclaimer & Acceptable Use</h3>
+
+            <p>
+                This is an independent prototype and is not
+                affiliated with any educational institution
+                or examination authority.
+                <br><br>
+
+                This website is intended for responsible access
+                to authorized resources. It does not promote
+                cheating, academic dishonesty, malware,
+                unauthorized access or harmful activities.
+                <br><br>
+
+                Google Drive files are hosted and controlled
+                by their respective owners. We do not claim
+                ownership of third-party materials.
+                <br><br>
+
+                Users are responsible for ensuring that their
+                access and use of linked materials comply with
+                applicable laws and permissions.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        Independent Resource Center · Prototype
+        <br><br>
+        © 2026 · Responsible Access Only
+    </footer>
+
+</div>
+
 
 <script>
+
+// THEME
+
 const themeBtn = document.getElementById("themeBtn");
 
-const saved = localStorage.getItem("exam-theme");
+const savedTheme = localStorage.getItem("resource-theme");
 
-if (saved) {
-    document.body.classList.toggle("dark", saved === "dark");
+if (savedTheme) {
+    document.body.classList.toggle(
+        "dark",
+        savedTheme === "dark"
+    );
 } else {
     document.body.classList.toggle(
         "dark",
@@ -259,52 +602,49 @@ if (saved) {
     );
 }
 
-function updateThemeButton() {
+function updateTheme() {
     themeBtn.textContent =
         document.body.classList.contains("dark")
         ? "☀️ Light Mode"
         : "🌙 Dark Mode";
 }
 
-updateThemeButton();
+updateTheme();
 
 themeBtn.addEventListener("click", () => {
+
     document.body.classList.toggle("dark");
 
     localStorage.setItem(
-        "exam-theme",
-        document.body.classList.contains("dark") ? "dark" : "light"
+        "resource-theme",
+        document.body.classList.contains("dark")
+        ? "dark"
+        : "light"
     );
 
-    updateThemeButton();
+    updateTheme();
 });
 
-function celebrate() {
-    const emojis = ["🎉", "✨", "🎊", "💜", "🥳", "⭐"];
 
-    for (let i = 0; i < 90; i++) {
-        const confetti = document.createElement("div");
+// MANDATORY AGREEMENT
 
-        confetti.className = "confetti";
-        confetti.textContent = emojis[
-            Math.floor(Math.random() * emojis.length)
-        ];
+const checkbox = document.getElementById("agreeCheckbox");
+const acceptBtn = document.getElementById("acceptBtn");
+const modal = document.getElementById("disclaimerModal");
 
-        confetti.style.left = Math.random() * 100 + "vw";
-        confetti.style.animationDuration =
-            (2 + Math.random() * 3) + "s";
+checkbox.addEventListener("change", () => {
+    acceptBtn.disabled = !checkbox.checked;
+});
 
-        confetti.style.fontSize =
-            (12 + Math.random() * 15) + "px";
+acceptBtn.addEventListener("click", () => {
 
-        document.body.appendChild(confetti);
+    if (!checkbox.checked) return;
 
-        setTimeout(() => confetti.remove(), 5500);
-    }
-}
+    modal.style.display = "none";
+    document.body.classList.remove("modal-open");
 
-// Initial celebration
-setTimeout(celebrate, 500);
+});
+
 </script>
 
 </body>
