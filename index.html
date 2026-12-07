@@ -4,572 +4,499 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f3ff">
-
-<title>Exam Is Over 😭 | After Exams</title>
+<title>Resource Center</title>
 
 <style>
 :root {
-    --bg: #f5f3ff;
+    --bg: #f4f6fb;
     --card: #ffffff;
-    --text: #17152e;
-    --muted: #77738f;
-    --primary: #7558ed;
-    --soft: #eeeaff;
-    --border: #e4e0f3;
-    --warning: #fff7ed;
-    --warning-text: #9a3412;
+    --text: #182033;
+    --muted: #687386;
+    --primary: #5b5ce2;
+    --border: #e3e7ef;
+    --notice: #fff7df;
+    --notice-text: #76551a;
+    --shadow: 0 10px 30px rgba(25, 35, 60, 0.07);
 }
 
-body.dark {
-    --bg: #100e20;
-    --card: #1c1932;
-    --text: #ffffff;
-    --muted: #aaa4c4;
-    --primary: #a18aff;
-    --soft: #30284c;
-    --border: #39334f;
-    --warning: #38291e;
-    --warning-text: #fdba74;
+[data-theme="dark"] {
+    --bg: #101522;
+    --card: #1b2333;
+    --text: #f2f4fa;
+    --muted: #a6b0c2;
+    --primary: #9293ff;
+    --border: #303b50;
+    --notice: #332b19;
+    --notice-text: #f4d58c;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    transition: .3s;
+    min-height: 100vh;
+    transition: background .25s, color .25s;
 }
 
-body.modal-open {
-    overflow: hidden;
-}
-
-nav {
-    max-width: 1100px;
-    width: 100%;
-    padding: 25px 22px;
+.container {
+    width: min(100% - 36px, 1000px);
     margin: auto;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+}
+
+.navbar {
+    min-height: 72px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
 .logo {
+    font-size: 20px;
     font-weight: 800;
-    font-size: 19px;
+    letter-spacing: -.5px;
 }
 
-.theme {
-    padding: 10px 15px;
+.logo span {
+    color: var(--primary);
+}
+
+.theme-btn {
     border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--card);
+    background: var(--bg);
     color: var(--text);
+    padding: 10px 15px;
+    border-radius: 10px;
     cursor: pointer;
+    font-weight: 600;
 }
 
-main {
-    width: 100%;
-    max-width: 800px;
-    margin: auto;
-    padding: 45px 20px 80px;
+.hero {
     text-align: center;
-}
-
-.emoji {
-    font-size: 85px;
-    margin-bottom: 20px;
-    animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-15px) rotate(5deg); }
+    padding: 75px 10px 55px;
 }
 
 .tag {
     display: inline-block;
-    padding: 9px 17px;
-    background: var(--soft);
-    color: var(--primary);
+    padding: 7px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 30px;
+    color: var(--primary);
     font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 25px;
-}
-
-h1 {
-    font-size: clamp(42px, 9vw, 76px);
-    font-weight: 900;
-    line-height: 1.08;
-    letter-spacing: -3px;
+    font-weight: 700;
     margin-bottom: 20px;
 }
 
-h1 span {
-    color: var(--primary);
+.hero h1 {
+    font-size: clamp(34px, 6vw, 52px);
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
 }
 
-.subtitle {
+.hero p {
     color: var(--muted);
-    font-size: 18px;
-    line-height: 1.8;
-    max-width: 530px;
-    margin: 0 auto 32px;
+    max-width: 580px;
+    margin: auto;
+    line-height: 1.7;
+    font-size: 16px;
 }
 
-.card {
-    max-width: 550px;
-    margin: 0 auto;
-    padding: 30px 25px;
-    border: 1px solid var(--border);
+.section-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.files {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    padding-bottom: 45px;
+}
+
+.file-card {
     background: var(--card);
-    border-radius: 24px;
-    box-shadow: 0 20px 60px #0000000c;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    transition: transform .2s, border-color .2s;
 }
 
-.card h2 {
-    font-size: 26px;
-    margin-bottom: 12px;
+.file-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
 }
 
-.card p {
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.file-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.file-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.file-info p {
+    font-size: 13px;
     color: var(--muted);
+}
+
+.download-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: opacity .2s;
+}
+
+.download-btn:hover {
+    opacity: .85;
+}
+
+.disclaimer {
+    background: var(--notice);
+    color: var(--notice-text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 35px;
     line-height: 1.7;
 }
 
-.goodluck {
-    margin-top: 25px;
-    font-size: 24px;
-    font-weight: 850;
-    color: var(--primary);
-}
-
-.celebrate {
-    margin-top: 28px;
-    border: none;
-    background: var(--primary);
-    color: white;
-    border-radius: 13px;
-    padding: 16px 30px;
+.disclaimer h2 {
     font-size: 16px;
-    font-weight: 750;
-    cursor: pointer;
-}
-
-.celebrate:hover {
-    transform: translateY(-3px);
-}
-
-/* DISCLAIMER BOARD */
-
-.disclaimer {
-    max-width: 650px;
-    margin: 35px auto 0;
-    padding: 22px;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    background: var(--warning);
-    color: var(--warning-text);
-    text-align: left;
-}
-
-.disclaimer h3 {
-    margin-bottom: 12px;
-    font-size: 16px;
+    margin-bottom: 10px;
 }
 
 .disclaimer p {
     font-size: 13px;
+}
+
+.disclaimer ul {
+    padding-left: 20px;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    font-size: 12px;
     line-height: 1.8;
 }
 
-/* POPUP OVERLAY */
-
-.overlay {
+/* Disclaimer modal */
+.modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(8, 8, 20, .78);
-    backdrop-filter: blur(10px);
     z-index: 1000;
+    background: rgba(0, 0, 0, .75);
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding: 18px;
 }
 
 .modal {
+    width: min(100%, 480px);
+    max-height: 90vh;
+    overflow-y: auto;
     background: var(--card);
     color: var(--text);
-    width: 100%;
-    max-width: 470px;
-    padding: 30px;
-    border-radius: 23px;
-    box-shadow: 0 25px 100px #0005;
-    animation: appear .3s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.modal-icon {
-    font-size: 38px;
-    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .3);
 }
 
 .modal h2 {
-    font-size: 24px;
-    margin-bottom: 10px;
+    font-size: 22px;
+    margin-bottom: 12px;
 }
 
-.modal-intro {
+.modal p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
-.rules {
-    background: var(--soft);
-    padding: 17px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-}
-
-.rules p {
+.modal ul {
+    color: var(--muted);
+    padding-left: 20px;
     font-size: 13px;
     line-height: 1.8;
-    margin-bottom: 9px;
+    margin-bottom: 18px;
 }
 
-.rules p:last-child {
-    margin-bottom: 0;
-}
-
-.agreement {
+.agree-row {
     display: flex;
     align-items: flex-start;
-    gap: 11px;
+    gap: 10px;
     font-size: 13px;
-    line-height: 1.6;
-    cursor: pointer;
-    margin-bottom: 20px;
+    line-height: 1.5;
+    margin: 18px 0;
 }
 
-.agreement input {
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
+.agree-row input {
+    margin-top: 3px;
     accent-color: var(--primary);
-    flex-shrink: 0;
-    cursor: pointer;
 }
 
-.accept-btn {
+.continue-btn {
     width: 100%;
-    padding: 15px;
+    padding: 13px;
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--primary);
     color: white;
-    font-size: 15px;
-    font-weight: 750;
+    font-weight: 700;
     cursor: pointer;
-    transition: .2s;
+    font-size: 14px;
 }
 
-.accept-btn:disabled {
-    opacity: .35;
+.continue-btn:disabled {
+    opacity: .4;
     cursor: not-allowed;
 }
 
-.accept-btn:not(:disabled):hover {
-    filter: brightness(1.1);
-}
-
-.prototype {
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 16px;
-}
-
-footer {
-    padding: 25px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.confetti {
-    position: fixed;
-    top: -20px;
-    pointer-events: none;
-    z-index: 10;
-    animation: fall linear forwards;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
+@media (max-width: 500px) {
+    .hero {
+        padding-top: 55px;
     }
-}
 
-@media(max-width: 500px) {
-    h1 { letter-spacing: -2px; }
-    .emoji { font-size: 70px; }
-    .subtitle { font-size: 16px; }
-    .modal { padding: 23px; }
+    .file-card {
+        padding: 18px;
+    }
 }
 </style>
 </head>
 
-<body class="modal-open">
+<body>
 
-<!-- MANDATORY DISCLAIMER POPUP -->
-
-<div class="overlay" id="disclaimerModal">
-    <div class="modal">
-
-        <div class="modal-icon">⚠️</div>
-
-        <h2>Before You Continue</h2>
-
-        <p class="modal-intro">
-            Please read and agree to the following acceptable
-            use guidelines before accessing this prototype.
-        </p>
-
-        <div class="rules">
-
-            <p>🚫 <b>No Cheating:</b>
-            This website does not support or promote cheating
-            in examinations or academic activities.</p>
-
-            <p>🛡️ <b>No Malware:</b>
-            We do not create, distribute, promote or support
-            malware, viruses or malicious activities.</p>
-
-            <p>⚖️ <b>Responsible Use:</b>
-            Do not misuse this website or its features for
-            harmful, illegal or unauthorized purposes.</p>
-
-            <p>🧪 <b>Prototype Notice:</b>
-            This website is a demonstration project.
-            It is not an official educational or examination service.</p>
-
-        </div>
-
-        <label class="agreement">
-            <input type="checkbox" id="agreeCheckbox">
-            <span>
-                I have read and understood the disclaimer.
-                I agree to use this prototype responsibly
-                and will not misuse it.
-            </span>
-        </label>
-
-        <button class="accept-btn" id="acceptBtn" disabled>
-            Agree & Continue →
+<header>
+    <div class="container navbar">
+        <div class="logo">Resource <span>Center.</span></div>
+        <button class="theme-btn" id="themeToggle" type="button">
+            🌙 Dark Mode
         </button>
-
-        <div class="prototype">
-            Prototype Version · Responsible Use Only
-        </div>
-
     </div>
-</div>
+</header>
 
+<main class="container">
 
-<!-- MAIN WEBSITE -->
-
-<nav>
-    <div class="logo">🎓 After Exams</div>
-
-    <button class="theme" id="themeBtn">
-        🌙 Dark Mode
-    </button>
-</nav>
-
-<main>
-
-    <div class="emoji">😭🎉</div>
-
-    <div class="tag">MISSION ACCOMPLISHED</div>
-
-    <h1>
-        EXAM IS<br>
-        <span>OVER!</span>
-    </h1>
-
-    <p class="subtitle">
-        No more books. No more notes.
-        No more "one last chapter". 😭
-        <br>
-        You made it through!
-    </p>
-
-    <div class="card">
-
-        <h2>Now take a deep breath! 🥹</h2>
-
+    <section class="hero">
+        <div class="tag">INDEPENDENT RESOURCE PLATFORM</div>
+        <h1>Everything in one place.</h1>
         <p>
-            Whatever the result may be, be proud of yourself
-            for showing up and giving it your best.
-            You deserve a little break!
+            Access the resources collected here through their respective
+            Google Drive links. Please read the usage notice before proceeding.
         </p>
+    </section>
 
-        <div class="goodluck">
-            GOOD LUCK 🤞✨
+    <section>
+        <div class="section-title">AVAILABLE RESOURCES (03)</div>
+
+        <div class="files">
+
+            <!-- RESOURCE 01 -->
+            <div class="file-card">
+                <div class="file-info">
+                    <div class="file-icon">📄</div>
+                    <div>
+                        <h3>Resource File 01</h3>
+                        <p>Google Drive · Shared file</p>
+                    </div>
+                </div>
+                <a class="download-btn"
+                   href="https://drive.google.com/file/d/12ZUNntOAQ3NxH2pj8iaAKycOyxcf5PyY/view?usp=sharing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ↗ Access File
+                </a>
+            </div>
+
+            <!-- RESOURCE 02 -->
+            <div class="file-card">
+                <div class="file-info">
+                    <div class="file-icon">📄</div>
+                    <div>
+                        <h3>Resource File 02</h3>
+                        <p>Google Drive · Shared file</p>
+                    </div>
+                </div>
+                <a class="download-btn"
+                   href="https://drive.google.com/file/d/1_bNdC5Ni1l_mHBkiOyaTBG10aa_E5Pm4/view?usp=drive_link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ↗ Access File
+                </a>
+            </div>
+
+            <!-- RESOURCE 03 -->
+            <div class="file-card">
+                <div class="file-info">
+                    <div class="file-icon">📂</div>
+                    <div>
+                        <h3>Resource Folder 03</h3>
+                        <p>Google Drive · Shared folder</p>
+                    </div>
+                </div>
+                <a class="download-btn"
+                   href="https://drive.google.com/drive/folders/1VW31US2D-hKanPKHlKmVkjK-wQxnsZZv?usp=sharing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ↗ Open Folder
+                </a>
+            </div>
+
         </div>
+    </section>
 
-        <button class="celebrate" onclick="celebrate()">
-            🎊 Celebrate Again
-        </button>
-
-    </div>
-
-
-    <!-- PERMANENT DISCLAIMER BOARD -->
-
-    <div class="disclaimer">
-
-        <h3>⚠️ Disclaimer & Responsible Use</h3>
-
+    <!-- PERMANENT DISCLAIMER -->
+    <section class="disclaimer">
+        <h2>⚠️ Responsible Use & Disclaimer</h2>
         <p>
-            This website is an independent prototype and
-            demonstration project. It is not designed to
-            facilitate examination cheating or academic
-            dishonesty.
-            <br><br>
-            We do not support malware, viruses, malicious
-            software, unauthorized access or harmful activities.
-            Any misuse of this website is against its intended
-            purpose.
-            <br><br>
-            Please use this prototype responsibly.
+            This platform is an independent resource-sharing prototype.
+            Resources are provided for educational and other legitimate,
+            authorized purposes only.
         </p>
-
-    </div>
+        <ul>
+            <li>This platform does not promote cheating or academic dishonesty.</li>
+            <li>Do not use resources to distribute malware, viruses, or conduct unauthorized access or harmful activities.</li>
+            <li>Respect copyright, privacy, ownership, and applicable permissions.</li>
+            <li>This platform is not affiliated with or endorsed by any school, college, examination board, or educational authority.</li>
+            <li>Users are responsible for ensuring that their access and use of resources are lawful and authorized.</li>
+        </ul>
+    </section>
 
 </main>
 
 <footer>
-    Made with ❤️ for everyone who survived exams.
-    <br><br>
-    © 2026 · Prototype · Finally FREE!
+    Independent Resource Center · Educational and authorized use only
+    <br>
+    © <span id="year"></span> Resource Center. All rights reserved.
 </footer>
 
+<!-- MANDATORY DISCLAIMER POPUP -->
+<div class="modal-overlay" id="disclaimerModal">
+    <div class="modal" role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle">
+
+        <h2 id="modalTitle">Before You Continue</h2>
+
+        <p>
+            Please read and accept this responsible-use notice before
+            accessing the resource page.
+        </p>
+
+        <ul>
+            <li>Use resources only for legitimate, authorized purposes.</li>
+            <li>Do not use this platform to cheat or engage in academic dishonesty.</li>
+            <li>Do not use resources for malware, unauthorized access, or harmful activities.</li>
+            <li>Respect copyright, privacy, and applicable permissions.</li>
+            <li>This is an independent prototype and is not affiliated with any educational institution or examination authority.</li>
+        </ul>
+
+        <p>
+            You are responsible for ensuring that your use of each resource
+            is lawful and authorized. This notice does not grant permission
+            to access or redistribute material.
+        </p>
+
+        <label class="agree-row">
+            <input type="checkbox" id="agreeCheckbox">
+            <span>
+                I have read and understood the notice. I agree to use
+                the resources responsibly and only when authorized.
+            </span>
+        </label>
+
+        <button class="continue-btn" id="continueBtn" disabled>
+            Agree & Continue
+        </button>
+    </div>
+</div>
 
 <script>
+// DARK / LIGHT MODE
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("resource-theme");
+const systemDark = window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-// THEME MANAGEMENT
-
-const themeBtn = document.getElementById("themeBtn");
-
-const saved = localStorage.getItem("exam-theme");
-
-if (saved) {
-    document.body.classList.toggle("dark", saved === "dark");
-} else {
-    document.body.classList.toggle(
-        "dark",
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-    );
+function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeToggle.textContent =
+        theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    localStorage.setItem("resource-theme", theme);
 }
 
-function updateThemeButton() {
-    themeBtn.textContent =
-        document.body.classList.contains("dark")
-        ? "☀️ Light Mode"
-        : "🌙 Dark Mode";
-}
+setTheme(savedTheme || (systemDark ? "dark" : "light"));
 
-updateThemeButton();
-
-themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-
-    localStorage.setItem(
-        "exam-theme",
-        document.body.classList.contains("dark")
-        ? "dark"
-        : "light"
-    );
-
-    updateThemeButton();
+themeToggle.addEventListener("click", () => {
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+    setTheme(currentTheme === "dark" ? "light" : "dark");
 });
 
-
-// MANDATORY AGREEMENT
-
-const checkbox = document.getElementById("agreeCheckbox");
-const acceptBtn = document.getElementById("acceptBtn");
+// MANDATORY DISCLAIMER POPUP
 const modal = document.getElementById("disclaimerModal");
+const checkbox = document.getElementById("agreeCheckbox");
+const continueBtn = document.getElementById("continueBtn");
 
 checkbox.addEventListener("change", () => {
-    acceptBtn.disabled = !checkbox.checked;
+    continueBtn.disabled = !checkbox.checked;
 });
 
-acceptBtn.addEventListener("click", () => {
-
-    if (!checkbox.checked) return;
-
-    modal.style.display = "none";
-    document.body.classList.remove("modal-open");
-
-    celebrate();
-});
-
-
-// CELEBRATION
-
-function celebrate() {
-
-    const emojis = ["🎉", "✨", "🎊", "💜", "🥳", "⭐"];
-
-    for (let i = 0; i < 90; i++) {
-
-        const confetti = document.createElement("div");
-
-        confetti.className = "confetti";
-
-        confetti.textContent =
-            emojis[Math.floor(Math.random() * emojis.length)];
-
-        confetti.style.left = Math.random() * 100 + "vw";
-
-        confetti.style.animationDuration =
-            (2 + Math.random() * 3) + "s";
-
-        confetti.style.fontSize =
-            (12 + Math.random() * 15) + "px";
-
-        document.body.appendChild(confetti);
-
-        setTimeout(() => confetti.remove(), 5500);
+continueBtn.addEventListener("click", () => {
+    if (checkbox.checked) {
+        modal.style.display = "none";
     }
-}
+});
 
+// FOOTER YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
