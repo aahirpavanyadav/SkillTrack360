@@ -597,6 +597,11 @@ footer {
 
     .modal { padding: 23px; }
 }
+.category-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.category-btn { padding: 15px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; font-weight: 750; cursor: pointer; }
+.category-btn[aria-pressed="true"] { background: linear-gradient(120deg,#635bff,#0ea5e9); color: white; }
+.category-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.files[hidden] { display: none; }
 </style>
 </head>
 
@@ -695,7 +700,11 @@ footer {
             AVAILABLE RESOURCES (04)
         </div>
 
-        <section class="files">
+        <div class="category-tabs" role="group" aria-label="Resource category">
+            <button type="button" class="category-btn" aria-pressed="true" aria-controls="internal-files">Internal (02)</button>
+            <button type="button" class="category-btn" aria-pressed="false" aria-controls="external-files">Externals (02)</button>
+        </div>
+        <section class="files" id="internal-files" aria-label="Internal resources">
 
             <div class="file-card">
                 <div class="file-info">
@@ -733,6 +742,8 @@ footer {
                 </a>
             </div>
 
+        </section>
+        <section class="files" id="external-files" aria-label="External resources" hidden>
             <div class="file-card">
                 <div class="file-info">
                     <div class="file-icon">📁</div>
@@ -863,6 +874,17 @@ acceptBtn.addEventListener("click", () => {
 
     modal.style.display = "none";
     document.body.classList.remove("modal-open");
+});
+// Resource category navigation
+const categoryButtons = document.querySelectorAll('.category-btn');
+categoryButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        categoryButtons.forEach(item => {
+            const selected = item === button;
+            item.setAttribute('aria-pressed', String(selected));
+            document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+        });
+    });
 });
 </script>
 
