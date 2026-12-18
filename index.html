@@ -17,16 +17,15 @@
             align-items: center;
         }
 
-        /* Layer that holds the floating letters */
-        #letters {
+        #words {
             position: fixed;
             inset: 0;
             overflow: hidden;
-            z-index: 0;            /* behind the GIF */
-            pointer-events: none;  /* don't block clicks */
+            z-index: 0;
+            pointer-events: none;
         }
 
-        .letter {
+        .word {
             position: absolute;
             bottom: -10vh;
             white-space: nowrap;
@@ -47,7 +46,7 @@
 
         img.gif {
             position: relative;
-            z-index: 1;   /* above the letters */
+            z-index: 1;
             max-width: 100%;
             height: auto;
         }
@@ -55,7 +54,7 @@
 </head>
 <body>
 
-    <div id="letters"></div>
+    <div id="words"></div>
 
     <img class="gif"
          src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXc0MnNvdTF6cW5tcXpuMDc3ZGNmdHR3YnRybnU4aW00azFzZGV4NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/8LG7nYyNJrzytoqwBa/giphy.gif"
@@ -64,48 +63,46 @@
     <script>
         // ============ EDIT HERE ============
         const CONFIG = {
-            letters: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", // characters to randomly pick
-            count: 30,          // how many floating letters
-            minSize: 18,        // smallest font size (px)
-            maxSize: 70,        // largest font size (px)
-            minDuration: 8,     // slowest float (seconds to cross screen)
-            maxDuration: 20,    // fastest float
+            words: ["Study", "Study_bby", "Hell", "Lala"], // random picks from this list
+            count: 25,          // how many floating words
+            minSize: 14,        // smallest font size (px)
+            maxSize: 48,        // largest font size (px)  – kept smaller since words are longer
+            minDuration: 9,     // slowest float (seconds to cross screen)
+            maxDuration: 22,    // fastest float
             minOpacity: 0.15,   // faintest
-            maxOpacity: 0.50,   // brightest
+            maxOpacity: 0.55,   // brightest
             color: "#ffffff",
             font: '"Courier New", monospace'
         };
         // ===================================
 
-        const layer = document.getElementById("letters");
-
+        const layer = document.getElementById("words");
         const rand = (min, max) => Math.random() * (max - min) + min;
 
-        function createLetter() {
+        function createWord() {
             const el = document.createElement("span");
-            el.className = "letter";
+            el.className = "word";
 
-            // random character from your list
-            el.textContent = CONFIG.letters[Math.floor(Math.random() * CONFIG.letters.length)];
+            // pick a random word from the list
+            el.textContent = CONFIG.words[Math.floor(Math.random() * CONFIG.words.length)];
 
-            el.style.left       = rand(0, 100) + "study man";
+            el.style.left       = rand(0, 100) + "vw";
             el.style.fontSize   = rand(CONFIG.minSize, CONFIG.maxSize) + "px";
             el.style.fontFamily = CONFIG.font;
             el.style.color      = CONFIG.color;
 
             const duration = rand(CONFIG.minDuration, CONFIG.maxDuration);
-            el.style.animationDuration = duration + "b*ch";
-            el.style.animationDelay    = -rand(0, duration) + "s"; // start mid-flight so they're spread out
+            el.style.animationDuration = duration + "s";
+            el.style.animationDelay    = -rand(0, duration) + "s";
 
-            // random sideways drift, rotation and opacity
-            el.style.setProperty("--dx",  rand(-15, 15) + "study_bby");
-            el.style.setProperty("--rot", rand(-180, 180) + "haha");
+            el.style.setProperty("--dx",  rand(-12, 12) + "vw");
+            el.style.setProperty("--rot", rand(-25, 25) + "deg"); // subtle tilt for words
             el.style.setProperty("--o",   rand(CONFIG.minOpacity, CONFIG.maxOpacity));
 
             layer.appendChild(el);
         }
 
-        for (let i = 0; i < CONFIG.count; i++) createLetter();
+        for (let i = 0; i < CONFIG.count; i++) createWord();
     </script>
 
 </body>
